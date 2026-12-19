@@ -1,0 +1,5946 @@
+{
+ "meta": {
+  "seed": 101,
+  "mode": "mock",
+  "label": "Mizan agent (mock LLM)",
+  "run_id": "mock-s101-f2fb6588",
+  "created_at": "2026-12-19T04:31:51.435792+00:00",
+  "disclaimer": "SIMULATION. Satellite-based estimate, not proof."
+ },
+ "watercourses": [
+  {
+   "wc_id": "WC01",
+   "zone": "head",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC02",
+   "zone": "head",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC03",
+   "zone": "head",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC04",
+   "zone": "head",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC05",
+   "zone": "middle",
+   "crop_type": "gram"
+  },
+  {
+   "wc_id": "WC06",
+   "zone": "middle",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC07",
+   "zone": "middle",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC08",
+   "zone": "middle",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC09",
+   "zone": "tail",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC10",
+   "zone": "tail",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC11",
+   "zone": "tail",
+   "crop_type": "wheat"
+  },
+  {
+   "wc_id": "WC12",
+   "zone": "tail",
+   "crop_type": "wheat"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "fairness_score": 95.9,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.324,
+     "cause": "normal",
+     "reasoning": "NDVI 0.324 vs median of all others 0.292: z = -0.83.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.83,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC02 week 1: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "recheck",
+     "confidence": 0.5118,
+     "ndvi": 0.266,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.266 vs median of all others 0.309: z = 1.706. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Confidence 0.51 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.706,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.341,
+     "cause": "normal",
+     "reasoning": "NDVI 0.341 vs median of all others 0.292: z = -1.271.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.271,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.2891,
+     "ndvi": 0.144,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.144 vs median of all others 0.309: z = 6.547. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.595 (gram reference curve). Confidence 0.29 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 6.547,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC06 week 1: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.309,
+     "cause": "normal",
+     "reasoning": "NDVI 0.309 vs median of all others 0.292: z = -0.441.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.441,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1812,
+     "ndvi": 0.292,
+     "cause": "normal",
+     "reasoning": "NDVI 0.292 vs median of all others 0.309: z = 0.41.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.41,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.319,
+     "cause": "normal",
+     "reasoning": "NDVI 0.319 vs median of all others 0.292: z = -0.7.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.7,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.3392,
+     "ndvi": 0.281,
+     "cause": "normal",
+     "reasoning": "NDVI 0.281 vs median of all others 0.309: z = 1.111.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.111,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.4407,
+     "ndvi": 0.272,
+     "cause": "normal",
+     "reasoning": "NDVI 0.272 vs median of all others 0.309: z = 1.468.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.468,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.318,
+     "cause": "normal",
+     "reasoning": "NDVI 0.318 vs median of all others 0.292: z = -0.674.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.674,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC03",
+     "action": "recheck",
+     "confidence": 0.5118,
+     "reasoning": "NDVI 0.266 vs median of all others 0.309: z = 1.706. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Confidence 0.51 → recommend recheck.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.2891,
+     "reasoning": "NDVI 0.144 vs median of all others 0.309: z = 6.547. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.595 (gram reference curve). Confidence 0.29 → recommend ignore.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": []
+  },
+  {
+   "week": 2,
+   "fairness_score": 97.1,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.394,
+     "cause": "normal",
+     "reasoning": "NDVI 0.394 vs median of all others 0.37: z = -1.245.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.245,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.397,
+     "cause": "normal",
+     "reasoning": "NDVI 0.397 vs median of all others 0.37: z = -1.401.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.401,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1978,
+     "ndvi": 0.37,
+     "cause": "normal",
+     "reasoning": "NDVI 0.37 vs median of all others 0.37: z = 0.0. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.20 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 0.0,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.37,
+     "cause": "normal",
+     "reasoning": "NDVI 0.37 vs median of all others 0.37: z = 0.0.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.0,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC05 week 2: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1523,
+     "ndvi": 0.363,
+     "cause": "normal",
+     "reasoning": "NDVI 0.363 vs median of all others 0.37: z = 0.236.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.236,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.404,
+     "cause": "normal",
+     "reasoning": "NDVI 0.404 vs median of all others 0.37: z = -1.764.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.764,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1863,
+     "ndvi": 0.357,
+     "cause": "normal",
+     "reasoning": "NDVI 0.357 vs median of all others 0.37: z = 0.438.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.438,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "fine",
+     "confidence": 0.1279,
+     "ndvi": 0.368,
+     "cause": "normal",
+     "reasoning": "NDVI 0.368 vs median of all others 0.37: z = 0.067.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.067,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC10 week 2: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.397,
+     "cause": "normal",
+     "reasoning": "NDVI 0.397 vs median of all others 0.37: z = -1.401.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.401,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "fine",
+     "confidence": 0.3199,
+     "ndvi": 0.35,
+     "cause": "normal",
+     "reasoning": "NDVI 0.35 vs median of all others 0.37: z = 1.038.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.038,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC03",
+     "action": "ignore",
+     "confidence": 0.1978,
+     "reasoning": "NDVI 0.37 vs median of all others 0.37: z = 0.0. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.20 → recommend ignore.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": []
+  },
+  {
+   "week": 3,
+   "fairness_score": 93.4,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.421,
+     "cause": "normal",
+     "reasoning": "NDVI 0.421 vs median of all others 0.412: z = -0.196.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.196,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.457,
+     "cause": "normal",
+     "reasoning": "NDVI 0.457 vs median of all others 0.412: z = -1.897.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.897,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.451,
+     "cause": "normal",
+     "reasoning": "NDVI 0.451 vs median of all others 0.412: z = -1.644.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.644,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "fine",
+     "confidence": 0.1534,
+     "ndvi": 0.412,
+     "cause": "normal",
+     "reasoning": "NDVI 0.412 vs median of all others 0.421: z = 0.243.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.243,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1301,
+     "ndvi": 0.309,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.309 vs median of all others 0.421: z = 3.434. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.165 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.434,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.422,
+     "cause": "normal",
+     "reasoning": "NDVI 0.422 vs median of all others 0.412: z = -0.218.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.218,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.472,
+     "cause": "normal",
+     "reasoning": "NDVI 0.472 vs median of all others 0.412: z = -2.529.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -2.529,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1852,
+     "ndvi": 0.405,
+     "cause": "normal",
+     "reasoning": "NDVI 0.405 vs median of all others 0.421: z = 0.432.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.432,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.443,
+     "cause": "normal",
+     "reasoning": "NDVI 0.443 vs median of all others 0.412: z = -1.307.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.307,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.4148,
+     "ndvi": 0.376,
+     "cause": "normal",
+     "reasoning": "NDVI 0.376 vs median of all others 0.421: z = 1.38.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.38,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.2534,
+     "ndvi": 0.396,
+     "cause": "normal",
+     "reasoning": "NDVI 0.396 vs median of all others 0.421: z = 0.766.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.766,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "fine",
+     "confidence": 0.1576,
+     "ndvi": 0.411,
+     "cause": "normal",
+     "reasoning": "NDVI 0.411 vs median of all others 0.421: z = 0.27.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.27,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.1301,
+     "reasoning": "NDVI 0.309 vs median of all others 0.421: z = 3.434. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.165 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": []
+  },
+  {
+   "week": 4,
+   "fairness_score": 91.0,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC01 week 4: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.527,
+     "cause": "normal",
+     "reasoning": "NDVI 0.527 vs median of all others 0.507: z = -0.613.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.613,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.537,
+     "cause": "normal",
+     "reasoning": "NDVI 0.537 vs median of all others 0.507: z = -1.012.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.012,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.524,
+     "cause": "normal",
+     "reasoning": "NDVI 0.524 vs median of all others 0.507: z = -0.521.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.521,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "recheck",
+     "confidence": 0.6457,
+     "ndvi": 0.327,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.327 vs median of all others 0.512: z = 8.319. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. Confidence 0.65 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 8.319,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1373,
+     "ndvi": 0.507,
+     "cause": "normal",
+     "reasoning": "NDVI 0.507 vs median of all others 0.512: z = 0.135.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.135,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.525,
+     "cause": "normal",
+     "reasoning": "NDVI 0.525 vs median of all others 0.507: z = -0.552.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.552,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC08 week 4: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "recheck",
+     "confidence": 0.5856,
+     "ndvi": 0.45,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.45 vs median of all others 0.512: z = 2.788. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. Confidence 0.59 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.788,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.512,
+     "cause": "normal",
+     "reasoning": "NDVI 0.512 vs median of all others 0.507: z = -0.153.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.153,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.3674,
+     "ndvi": 0.485,
+     "cause": "normal",
+     "reasoning": "NDVI 0.485 vs median of all others 0.512: z = 1.214.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.214,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "fine",
+     "confidence": 0.4321,
+     "ndvi": 0.48,
+     "cause": "normal",
+     "reasoning": "NDVI 0.48 vs median of all others 0.512: z = 1.439.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.439,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC05",
+     "action": "recheck",
+     "confidence": 0.6457,
+     "reasoning": "NDVI 0.327 vs median of all others 0.512: z = 8.319. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. Confidence 0.65 → recommend recheck.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "recheck",
+     "confidence": 0.5856,
+     "reasoning": "NDVI 0.45 vs median of all others 0.512: z = 2.788. Week 3 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. Confidence 0.59 → recommend recheck.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": []
+  },
+  {
+   "week": 5,
+   "fairness_score": 92.8,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC01 week 5: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.588,
+     "cause": "normal",
+     "reasoning": "NDVI 0.588 vs median of all others 0.555: z = -0.586.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.586,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.593,
+     "cause": "normal",
+     "reasoning": "NDVI 0.593 vs median of all others 0.555: z = -0.777.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.777,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "fine",
+     "confidence": 0.4454,
+     "ndvi": 0.531,
+     "cause": "normal",
+     "reasoning": "NDVI 0.531 vs median of all others 0.575: z = 1.484.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.484,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "recheck",
+     "confidence": 0.4256,
+     "ndvi": 0.416,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.416 vs median of all others 0.575: z = 5.362. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.304 (gram reference curve). Flagged 1 week(s) in a row; last action: recheck. Confidence 0.43 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 5.362,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.614,
+     "cause": "normal",
+     "reasoning": "NDVI 0.614 vs median of all others 0.555: z = -1.206.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.206,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.581,
+     "cause": "normal",
+     "reasoning": "NDVI 0.581 vs median of all others 0.555: z = -0.461.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.461,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1701,
+     "ndvi": 0.555,
+     "cause": "normal",
+     "reasoning": "NDVI 0.555 vs median of all others 0.575: z = 0.346.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.346,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.7878,
+     "ndvi": 0.508,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.508 vs median of all others 0.575: z = 2.26. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.79 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.26,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.575,
+     "cause": "normal",
+     "reasoning": "NDVI 0.575 vs median of all others 0.555: z = -0.355.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.355,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC11 week 5: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "recheck",
+     "confidence": 0.697,
+     "ndvi": 0.505,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.505 vs median of all others 0.575: z = 2.361. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Confidence 0.70 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.361,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC05",
+     "action": "recheck",
+     "confidence": 0.4256,
+     "reasoning": "NDVI 0.416 vs median of all others 0.575: z = 5.362. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.304 (gram reference curve). Flagged 1 week(s) in a row; last action: recheck. Confidence 0.43 → recommend recheck.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.7878,
+     "reasoning": "NDVI 0.508 vs median of all others 0.575: z = 2.26. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.79 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "recheck",
+     "confidence": 0.697,
+     "reasoning": "NDVI 0.505 vs median of all others 0.575: z = 2.361. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Confidence 0.70 → recommend recheck.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 5, WC09: crops are less green than nearby watercourses (z = 2.3). Soil check: no soil reading. Rain and crop type do not explain it. Flagged 1 week(s) in a row before this. Confidence 79%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 5، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: مٹی کی نمی کا ڈیٹا نہیں۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 79 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 6,
+   "fairness_score": 87.1,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.64,
+     "cause": "normal",
+     "reasoning": "NDVI 0.64 vs median of all others 0.624: z = -0.183.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.183,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.633,
+     "cause": "normal",
+     "reasoning": "NDVI 0.633 vs median of all others 0.624: z = -0.103.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.103,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.683,
+     "cause": "normal",
+     "reasoning": "NDVI 0.683 vs median of all others 0.624: z = -0.884.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.884,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "recheck",
+     "confidence": 0.8382,
+     "ndvi": 0.494,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Confidence 0.84 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.204,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1266,
+     "ndvi": 0.508,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.508 vs median of all others 0.628: z = 1.974. Week 6 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -0.494 (gram reference curve). Flagged 2 week(s) in a row; last action: recheck. Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.974,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.669,
+     "cause": "normal",
+     "reasoning": "NDVI 0.669 vs median of all others 0.624: z = -0.514.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.514,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC07 week 6: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.628,
+     "cause": "normal",
+     "reasoning": "NDVI 0.628 vs median of all others 0.624: z = -0.046.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.046,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9553,
+     "ndvi": 0.483,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.483 vs median of all others 0.628: z = 2.385. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.385,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1255,
+     "ndvi": 0.624,
+     "cause": "normal",
+     "reasoning": "NDVI 0.624 vs median of all others 0.628: z = 0.049.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.049,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC11 week 6: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9042,
+     "ndvi": 0.494,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.90 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.204,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "recheck",
+     "confidence": 0.8382,
+     "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Confidence 0.84 → recommend recheck.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.1266,
+     "reasoning": "NDVI 0.508 vs median of all others 0.628: z = 1.974. Week 6 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -0.494 (gram reference curve). Flagged 2 week(s) in a row; last action: recheck. Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9553,
+     "reasoning": "NDVI 0.483 vs median of all others 0.628: z = 2.385. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9042,
+     "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.90 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 6, WC09: crops are less green than nearby watercourses (z = 2.4). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 2 week(s) in a row before this. Confidence 96%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 6، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 96 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 6, WC12: crops are less green than nearby watercourses (z = 2.2). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 1 week(s) in a row before this. Confidence 90%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 6، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 90 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 7,
+   "fairness_score": 85.4,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.75,
+     "cause": "normal",
+     "reasoning": "NDVI 0.75 vs median of all others 0.692: z = -1.283.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.283,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.731,
+     "cause": "normal",
+     "reasoning": "NDVI 0.731 vs median of all others 0.692: z = -0.862.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.862,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1422,
+     "ndvi": 0.688,
+     "cause": "normal",
+     "reasoning": "NDVI 0.688 vs median of all others 0.696: z = 0.169.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.169,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "recheck",
+     "confidence": 0.4013,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC04 week 7: cloudy, no NDVI reading. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.40 → recommend recheck.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": null,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1301,
+     "ndvi": 0.54,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.54 vs median of all others 0.696: z = 3.461. Week 7 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.144 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.461,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.697,
+     "cause": "normal",
+     "reasoning": "NDVI 0.697 vs median of all others 0.692: z = -0.088.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.088,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.705,
+     "cause": "normal",
+     "reasoning": "NDVI 0.705 vs median of all others 0.692: z = -0.228.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.228,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.2067,
+     "ndvi": 0.669,
+     "cause": "normal",
+     "reasoning": "NDVI 0.669 vs median of all others 0.696: z = 0.546.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.546,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.515,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.515 vs median of all others 0.696: z = 4.014. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 4.014,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.696,
+     "cause": "normal",
+     "reasoning": "NDVI 0.696 vs median of all others 0.692: z = -0.062.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.062,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.73,
+     "cause": "normal",
+     "reasoning": "NDVI 0.73 vs median of all others 0.692: z = -0.827.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.827,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9781,
+     "ndvi": 0.529,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.529 vs median of all others 0.696: z = 3.704. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.704,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "recheck",
+     "confidence": 0.4013,
+     "reasoning": "WC04 week 7: cloudy, no NDVI reading. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.40 → recommend recheck.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.1301,
+     "reasoning": "NDVI 0.54 vs median of all others 0.696: z = 3.461. Week 7 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.144 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.515 vs median of all others 0.696: z = 4.014. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9781,
+     "reasoning": "NDVI 0.529 vs median of all others 0.696: z = 3.704. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 7, WC09: crops are less green than nearby watercourses (z = 4.0). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 3 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 7، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 7, WC12: crops are less green than nearby watercourses (z = 3.7). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 2 week(s) in a row before this. Confidence 98%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 7، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 98 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 8,
+   "fairness_score": 97.4,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.048,
+     "ndvi": 0.619,
+     "cause": "rain_effect",
+     "reasoning": "NDVI 0.619 vs median of all others 0.766: z = 2.094. Week 7 pass: Soil was wet after the water turn. Heavy rain (48 mm) fell 1–2 weeks ago; it can dip NDVI. Confidence 0.05 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.094,
+      "rain_explains": true,
+      "crop_explains": false,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.85,
+     "cause": "normal",
+     "reasoning": "NDVI 0.85 vs median of all others 0.715: z = -1.511.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.511,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.772,
+     "cause": "normal",
+     "reasoning": "NDVI 0.772 vs median of all others 0.715: z = -0.491.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.491,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "escalated",
+     "confidence": 0.9665,
+     "ndvi": 0.581,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.581 vs median of all others 0.766: z = 2.634. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: recheck. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.634,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.4327,
+     "ndvi": 0.665,
+     "cause": "normal",
+     "reasoning": "NDVI 0.665 vs median of all others 0.766: z = 1.441.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 1.441,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.769,
+     "cause": "normal",
+     "reasoning": "NDVI 0.769 vs median of all others 0.715: z = -0.465.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.465,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.778,
+     "cause": "normal",
+     "reasoning": "NDVI 0.778 vs median of all others 0.715: z = -0.564.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.564,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC08 week 8: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9756,
+     "ndvi": 0.597,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.597 vs median of all others 0.766: z = 2.407. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.407,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.764,
+     "cause": "normal",
+     "reasoning": "NDVI 0.764 vs median of all others 0.717: z = -0.401.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.401,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.769,
+     "cause": "normal",
+     "reasoning": "NDVI 0.769 vs median of all others 0.715: z = -0.465.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.465,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9643,
+     "ndvi": 0.62,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.62 vs median of all others 0.766: z = 2.08. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.08,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC01",
+     "action": "ignore",
+     "confidence": 0.048,
+     "reasoning": "NDVI 0.619 vs median of all others 0.766: z = 2.094. Week 7 pass: Soil was wet after the water turn. Heavy rain (48 mm) fell 1–2 weeks ago; it can dip NDVI. Confidence 0.05 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC04",
+     "action": "escalate",
+     "confidence": 0.9665,
+     "reasoning": "NDVI 0.581 vs median of all others 0.766: z = 2.634. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 2 week(s) in a row; last action: recheck. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9756,
+     "reasoning": "NDVI 0.597 vs median of all others 0.766: z = 2.407. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9643,
+     "reasoning": "NDVI 0.62 vs median of all others 0.766: z = 2.08. Week 7 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC04",
+     "report_en": "Week 8, WC04: crops are less green than nearby watercourses (z = 2.6). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 2 week(s) in a row before this. Confidence 97%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 8، WC04: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 97 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 8, WC09: crops are less green than nearby watercourses (z = 2.4). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 4 week(s) in a row before this. Confidence 98%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 8، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 98 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 8, WC12: crops are less green than nearby watercourses (z = 2.1). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 3 week(s) in a row before this. Confidence 96%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 8، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 96 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 9,
+   "fairness_score": 88.4,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC01 week 9: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.793,
+     "cause": "normal",
+     "reasoning": "NDVI 0.793 vs median of all others 0.685: z = -0.837.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.837,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.779,
+     "cause": "normal",
+     "reasoning": "NDVI 0.779 vs median of all others 0.685: z = -0.685.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.685,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "escalated",
+     "confidence": 0.9677,
+     "ndvi": 0.575,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.575 vs median of all others 0.754: z = 3.844. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.844,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.2506,
+     "ndvi": 0.622,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.622 vs median of all others 0.754: z = 2.837. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -0.375 (gram reference curve). Confidence 0.25 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 2.837,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.748,
+     "cause": "normal",
+     "reasoning": "NDVI 0.748 vs median of all others 0.692: z = -0.403.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.403,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.765,
+     "cause": "normal",
+     "reasoning": "NDVI 0.765 vs median of all others 0.685: z = -0.542.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.542,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC08 week 9: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9677,
+     "ndvi": 0.556,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.556 vs median of all others 0.754: z = 4.25. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 4.25,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.761,
+     "cause": "normal",
+     "reasoning": "NDVI 0.761 vs median of all others 0.685: z = -0.515.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.515,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC11 week 9: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9677,
+     "ndvi": 0.58,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.58 vs median of all others 0.754: z = 3.736. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.736,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "no_pass"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "escalate",
+     "confidence": 0.9677,
+     "reasoning": "NDVI 0.575 vs median of all others 0.754: z = 3.844. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.2506,
+     "reasoning": "NDVI 0.622 vs median of all others 0.754: z = 2.837. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -0.375 (gram reference curve). Confidence 0.25 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9677,
+     "reasoning": "NDVI 0.556 vs median of all others 0.754: z = 4.25. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9677,
+     "reasoning": "NDVI 0.58 vs median of all others 0.754: z = 3.736. No soil moisture pass this week or last week. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC04",
+     "report_en": "Week 9, WC04: crops are less green than nearby watercourses (z = 3.8). Soil check: no soil reading. Rain and crop type do not explain it. Flagged 3 week(s) in a row before this. Confidence 97%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 9، WC04: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: مٹی کی نمی کا ڈیٹا نہیں۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 97 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 9, WC09: crops are less green than nearby watercourses (z = 4.2). Soil check: no soil reading. Rain and crop type do not explain it. Flagged 5 week(s) in a row before this. Confidence 97%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 9، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: مٹی کی نمی کا ڈیٹا نہیں۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 97 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 9, WC12: crops are less green than nearby watercourses (z = 3.7). Soil check: no soil reading. Rain and crop type do not explain it. Flagged 4 week(s) in a row before this. Confidence 97%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 9، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: مٹی کی نمی کا ڈیٹا نہیں۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 97 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 10,
+   "fairness_score": 90.9,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.736,
+     "cause": "normal",
+     "reasoning": "NDVI 0.736 vs median of all others 0.713: z = -0.419.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.419,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.717,
+     "cause": "normal",
+     "reasoning": "NDVI 0.717 vs median of all others 0.714: z = -0.061.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.061,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.769,
+     "cause": "normal",
+     "reasoning": "NDVI 0.769 vs median of all others 0.713: z = -1.843.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.843,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.551,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.551 vs median of all others 0.718: z = 7.019. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 7.019,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1301,
+     "ndvi": 0.6,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.6 vs median of all others 0.718: z = 4.953. Week 10 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.37 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 4.953,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.731,
+     "cause": "normal",
+     "reasoning": "NDVI 0.731 vs median of all others 0.713: z = -0.307.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.307,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC07 week 10: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.727,
+     "cause": "normal",
+     "reasoning": "NDVI 0.727 vs median of all others 0.713: z = -0.239.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.239,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.546,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.546 vs median of all others 0.718: z = 7.23. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 7.23,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1415,
+     "ndvi": 0.709,
+     "cause": "normal",
+     "reasoning": "NDVI 0.709 vs median of all others 0.718: z = 0.164.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.164,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.718,
+     "cause": "normal",
+     "reasoning": "NDVI 0.718 vs median of all others 0.713: z = -0.085.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.085,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.547,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.547 vs median of all others 0.718: z = 7.188. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 7.188,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.551 vs median of all others 0.718: z = 7.019. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.1301,
+     "reasoning": "NDVI 0.6 vs median of all others 0.718: z = 4.953. Week 10 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.37 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.546 vs median of all others 0.718: z = 7.23. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.547 vs median of all others 0.718: z = 7.188. Week 10 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC04",
+     "report_en": "Week 10, WC04: crops are less green than nearby watercourses (z = 7.0). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 4 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 10، WC04: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 10, WC09: crops are less green than nearby watercourses (z = 7.2). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 6 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 10، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 10, WC12: crops are less green than nearby watercourses (z = 7.2). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 5 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 10، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 11,
+   "fairness_score": 86.3,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.702,
+     "cause": "normal",
+     "reasoning": "NDVI 0.702 vs median of all others 0.686: z = -0.128.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.128,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.778,
+     "cause": "normal",
+     "reasoning": "NDVI 0.778 vs median of all others 0.686: z = -0.914.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.914,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.75,
+     "cause": "normal",
+     "reasoning": "NDVI 0.75 vs median of all others 0.686: z = -0.526.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.526,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "escalated",
+     "confidence": 0.9428,
+     "ndvi": 0.549,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.549 vs median of all others 0.695: z = 1.669. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.669,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.0336,
+     "ndvi": 0.539,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.539 vs median of all others 0.695: z = 1.783. Week 11 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.069 (gram reference curve). Confidence 0.03 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.783,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1256,
+     "ndvi": 0.688,
+     "cause": "normal",
+     "reasoning": "NDVI 0.688 vs median of all others 0.694: z = 0.05.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.05,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.758,
+     "cause": "normal",
+     "reasoning": "NDVI 0.758 vs median of all others 0.686: z = -0.622.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.622,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.75,
+     "cause": "normal",
+     "reasoning": "NDVI 0.75 vs median of all others 0.686: z = -0.526.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.526,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9324,
+     "ndvi": 0.562,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.562 vs median of all others 0.695: z = 1.52. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.93 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.52,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1313,
+     "ndvi": 0.685,
+     "cause": "normal",
+     "reasoning": "NDVI 0.685 vs median of all others 0.695: z = 0.092.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.092,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC11 week 11: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9406,
+     "ndvi": 0.552,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.552 vs median of all others 0.695: z = 1.635. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 1.635,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "escalate",
+     "confidence": 0.9428,
+     "reasoning": "NDVI 0.549 vs median of all others 0.695: z = 1.669. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.0336,
+     "reasoning": "NDVI 0.539 vs median of all others 0.695: z = 1.783. Week 11 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = 0.069 (gram reference curve). Confidence 0.03 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9324,
+     "reasoning": "NDVI 0.562 vs median of all others 0.695: z = 1.52. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.93 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9406,
+     "reasoning": "NDVI 0.552 vs median of all others 0.695: z = 1.635. Week 11 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC04",
+     "report_en": "Week 11, WC04: crops are less green than nearby watercourses (z = 1.7). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 5 week(s) in a row before this. Confidence 94%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 11، WC04: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 94 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 11, WC09: crops are less green than nearby watercourses (z = 1.5). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 7 week(s) in a row before this. Confidence 93%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 11، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 93 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 11, WC12: crops are less green than nearby watercourses (z = 1.6). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 6 week(s) in a row before this. Confidence 94%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 11، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 94 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  },
+  {
+   "week": 12,
+   "fairness_score": 91.2,
+   "tiles": [
+    {
+     "wc_id": "WC01",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.683,
+     "cause": "normal",
+     "reasoning": "NDVI 0.683 vs median of all others 0.647: z = -0.494.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.494,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC02",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.712,
+     "cause": "normal",
+     "reasoning": "NDVI 0.712 vs median of all others 0.647: z = -1.28.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -1.28,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC03",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": null,
+     "cause": "normal",
+     "reasoning": "WC03 week 12: cloudy, no NDVI reading.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": null,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC04",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.562,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.562 vs median of all others 0.66: z = 3.074. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.074,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC05",
+     "status": "fine",
+     "confidence": 0.1301,
+     "ndvi": 0.56,
+     "cause": "crop_difference",
+     "reasoning": "NDVI 0.56 vs median of all others 0.66: z = 3.137. Week 12 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.569 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.137,
+      "rain_explains": false,
+      "crop_explains": true,
+      "soil_status": "canal_delivered"
+     }
+    },
+    {
+     "wc_id": "WC06",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.678,
+     "cause": "normal",
+     "reasoning": "NDVI 0.678 vs median of all others 0.647: z = -0.411.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.411,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC07",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.68,
+     "cause": "normal",
+     "reasoning": "NDVI 0.68 vs median of all others 0.647: z = -0.438.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.438,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC08",
+     "status": "fine",
+     "confidence": 0.1415,
+     "ndvi": 0.649,
+     "cause": "normal",
+     "reasoning": "NDVI 0.649 vs median of all others 0.659: z = 0.164.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.164,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC09",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.535,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.535 vs median of all others 0.66: z = 3.921. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 8 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 3.921,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    },
+    {
+     "wc_id": "WC10",
+     "status": "fine",
+     "confidence": 0.1192,
+     "ndvi": 0.671,
+     "cause": "normal",
+     "reasoning": "NDVI 0.671 vs median of all others 0.647: z = -0.317.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": -0.317,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC11",
+     "status": "fine",
+     "confidence": 0.1548,
+     "ndvi": 0.646,
+     "cause": "normal",
+     "reasoning": "NDVI 0.646 vs median of all others 0.66: z = 0.252.",
+     "decided_by": "triage",
+     "evidence": {
+      "z": 0.252,
+      "rain_explains": null,
+      "crop_explains": null,
+      "soil_status": null
+     }
+    },
+    {
+     "wc_id": "WC12",
+     "status": "escalated",
+     "confidence": 0.9879,
+     "ndvi": 0.528,
+     "cause": "water_shortfall",
+     "reasoning": "NDVI 0.528 vs median of all others 0.66: z = 4.141. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm",
+     "evidence": {
+      "z": 4.141,
+      "rain_explains": false,
+      "crop_explains": false,
+      "soil_status": "canal_missing"
+     }
+    }
+   ],
+   "log": [
+    {
+     "wc_id": "WC04",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.562 vs median of all others 0.66: z = 3.074. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC05",
+     "action": "ignore",
+     "confidence": 0.1301,
+     "reasoning": "NDVI 0.56 vs median of all others 0.66: z = 3.137. Week 12 pass: Soil was wet after the water turn. No heavy rain in the last 2 weeks. gram is naturally less green; adjusted z = -1.569 (gram reference curve). Confidence 0.13 → recommend ignore.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC09",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.535 vs median of all others 0.66: z = 3.921. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 8 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    },
+    {
+     "wc_id": "WC12",
+     "action": "escalate",
+     "confidence": 0.9879,
+     "reasoning": "NDVI 0.528 vs median of all others 0.66: z = 4.141. Week 12 pass: Soil stayed dry after the water turn. No heavy rain in the last 2 weeks. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+     "decided_by": "llm"
+    }
+   ],
+   "reports": [
+    {
+     "wc_id": "WC04",
+     "report_en": "Week 12, WC04: crops are less green than nearby watercourses (z = 3.1). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 6 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 12، WC04: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC09",
+     "report_en": "Week 12, WC09: crops are less green than nearby watercourses (z = 3.9). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 8 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 12، WC09: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    },
+    {
+     "wc_id": "WC12",
+     "report_en": "Week 12, WC12: crops are less green than nearby watercourses (z = 4.1). Soil check: soil stayed dry after the water turn. Rain and crop type do not explain it. Flagged 7 week(s) in a row before this. Confidence 99%. Please check the water turn at the outlet. Satellite-based estimate, not proof. Simulated data.",
+     "report_ur": "ہفتہ 12، WC12: اس کھال کی فصل قریبی کھالوں سے کم ہری ہے۔ مٹی کی نمی: باری کے بعد بھی مٹی خشک رہی۔ بارش یا فصل کی قسم اس کی وجہ نہیں۔ اعتماد 99 فیصد۔ براہ کرم موگے پر پانی کی باری چیک کریں۔ سیٹلائٹ پر مبنی اندازہ، ثبوت نہیں۔ فرضی ڈیٹا۔"
+    }
+   ]
+  }
+ ],
+ "series": {
+  "WC01": {
+   "ndvi": [
+    0.324,
+    0.394,
+    0.421,
+    null,
+    null,
+    0.64,
+    0.75,
+    0.619,
+    null,
+    0.736,
+    0.702,
+    0.683
+   ],
+   "peer_expected": [
+    0.292,
+    0.37,
+    0.412,
+    null,
+    null,
+    0.624,
+    0.692,
+    0.766,
+    null,
+    0.713,
+    0.686,
+    0.647
+   ],
+   "rainfall": [
+    0.0,
+    3.05,
+    0.0,
+    0.0,
+    0.848,
+    3.821,
+    47.512,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.435,
+    null,
+    null,
+    0.346,
+    0.535,
+    null,
+    null,
+    0.404,
+    0.293,
+    0.336
+   ],
+   "confidence": [
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.048,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192
+   ]
+  },
+  "WC02": {
+   "ndvi": [
+    null,
+    0.397,
+    0.457,
+    0.527,
+    0.588,
+    0.633,
+    0.731,
+    0.85,
+    0.793,
+    0.717,
+    0.778,
+    0.712
+   ],
+   "peer_expected": [
+    null,
+    0.37,
+    0.412,
+    0.507,
+    0.555,
+    0.624,
+    0.692,
+    0.715,
+    0.685,
+    0.714,
+    0.686,
+    0.647
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    5.873,
+    0.0,
+    0.0,
+    2.061,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.362
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.378,
+    null,
+    null,
+    0.353,
+    0.411,
+    null,
+    null,
+    0.354,
+    0.434,
+    0.417
+   ],
+   "confidence": [
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192
+   ]
+  },
+  "WC03": {
+   "ndvi": [
+    0.266,
+    0.37,
+    0.451,
+    0.537,
+    0.593,
+    0.683,
+    0.688,
+    0.772,
+    0.779,
+    0.769,
+    0.75,
+    null
+   ],
+   "peer_expected": [
+    0.309,
+    0.37,
+    0.412,
+    0.507,
+    0.555,
+    0.624,
+    0.696,
+    0.715,
+    0.685,
+    0.713,
+    0.686,
+    null
+   ],
+   "rainfall": [
+    0.0,
+    7.945,
+    0.0,
+    0.0,
+    0.0,
+    7.435,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.39,
+    null,
+    null,
+    0.445,
+    0.42,
+    null,
+    null,
+    0.396,
+    0.389,
+    0.398
+   ],
+   "confidence": [
+    0.5118,
+    0.1978,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1422,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192
+   ]
+  },
+  "WC04": {
+   "ndvi": [
+    0.341,
+    0.37,
+    0.412,
+    0.524,
+    0.531,
+    0.494,
+    null,
+    0.581,
+    0.575,
+    0.551,
+    0.549,
+    0.562
+   ],
+   "peer_expected": [
+    0.292,
+    0.37,
+    0.421,
+    0.507,
+    0.575,
+    0.628,
+    null,
+    0.766,
+    0.754,
+    0.718,
+    0.695,
+    0.66
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    2.612,
+    0.0,
+    0.958,
+    0.0,
+    0.0,
+    2.281,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.428,
+    null,
+    null,
+    0.144,
+    0.175,
+    null,
+    null,
+    0.169,
+    0.182,
+    0.098
+   ],
+   "confidence": [
+    0.1192,
+    0.1192,
+    0.1534,
+    0.1192,
+    0.4454,
+    0.8382,
+    0.4013,
+    0.9665,
+    0.9677,
+    0.9879,
+    0.9428,
+    0.9879
+   ]
+  },
+  "WC05": {
+   "ndvi": [
+    0.144,
+    null,
+    0.309,
+    0.327,
+    0.416,
+    0.508,
+    0.54,
+    0.665,
+    0.622,
+    0.6,
+    0.539,
+    0.56
+   ],
+   "peer_expected": [
+    0.309,
+    null,
+    0.421,
+    0.512,
+    0.575,
+    0.628,
+    0.696,
+    0.766,
+    0.754,
+    0.718,
+    0.695,
+    0.66
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.34,
+    0.0,
+    1.915,
+    0.0,
+    5.062,
+    0.0,
+    5.728,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.334,
+    null,
+    null,
+    0.333,
+    0.423,
+    null,
+    null,
+    0.346,
+    0.385,
+    0.44
+   ],
+   "confidence": [
+    0.2891,
+    0.1192,
+    0.1301,
+    0.6457,
+    0.4256,
+    0.1266,
+    0.1301,
+    0.4327,
+    0.2506,
+    0.1301,
+    0.0336,
+    0.1301
+   ]
+  },
+  "WC06": {
+   "ndvi": [
+    null,
+    0.363,
+    0.422,
+    0.507,
+    0.614,
+    0.669,
+    0.697,
+    0.769,
+    0.748,
+    0.731,
+    0.688,
+    0.678
+   ],
+   "peer_expected": [
+    null,
+    0.37,
+    0.412,
+    0.512,
+    0.555,
+    0.624,
+    0.692,
+    0.715,
+    0.692,
+    0.713,
+    0.694,
+    0.647
+   ],
+   "rainfall": [
+    5.402,
+    0.0,
+    0.0,
+    0.297,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.612
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.336,
+    null,
+    null,
+    0.366,
+    0.419,
+    null,
+    null,
+    0.377,
+    0.364,
+    0.368
+   ],
+   "confidence": [
+    0.1192,
+    0.1523,
+    0.1192,
+    0.1373,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1256,
+    0.1192
+   ]
+  },
+  "WC07": {
+   "ndvi": [
+    0.309,
+    0.404,
+    0.472,
+    0.525,
+    0.581,
+    null,
+    0.705,
+    0.778,
+    0.765,
+    null,
+    0.758,
+    0.68
+   ],
+   "peer_expected": [
+    0.292,
+    0.37,
+    0.412,
+    0.507,
+    0.555,
+    null,
+    0.692,
+    0.715,
+    0.685,
+    null,
+    0.686,
+    0.647
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    1.23,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.479
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.332,
+    null,
+    null,
+    0.352,
+    0.406,
+    null,
+    null,
+    0.405,
+    0.355,
+    0.327
+   ],
+   "confidence": [
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192
+   ]
+  },
+  "WC08": {
+   "ndvi": [
+    0.292,
+    0.357,
+    0.405,
+    null,
+    0.555,
+    0.628,
+    0.669,
+    null,
+    null,
+    0.727,
+    0.75,
+    0.649
+   ],
+   "peer_expected": [
+    0.309,
+    0.37,
+    0.421,
+    null,
+    0.575,
+    0.624,
+    0.696,
+    null,
+    null,
+    0.713,
+    0.686,
+    0.659
+   ],
+   "rainfall": [
+    0.0,
+    1.878,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.422,
+    null,
+    null,
+    0.077,
+    0.052,
+    null,
+    null,
+    0.154,
+    0.091,
+    0.144
+   ],
+   "confidence": [
+    0.1812,
+    0.1863,
+    0.1852,
+    0.1192,
+    0.1701,
+    0.1192,
+    0.2067,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1415
+   ]
+  },
+  "WC09": {
+   "ndvi": [
+    0.319,
+    0.368,
+    0.443,
+    0.45,
+    0.508,
+    0.483,
+    0.515,
+    0.597,
+    0.556,
+    0.546,
+    0.562,
+    0.535
+   ],
+   "peer_expected": [
+    0.292,
+    0.37,
+    0.412,
+    0.512,
+    0.575,
+    0.628,
+    0.696,
+    0.766,
+    0.754,
+    0.718,
+    0.695,
+    0.66
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    3.091,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.799,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.327,
+    null,
+    null,
+    0.187,
+    0.187,
+    null,
+    null,
+    0.142,
+    0.167,
+    0.043
+   ],
+   "confidence": [
+    0.1192,
+    0.1279,
+    0.1192,
+    0.5856,
+    0.7878,
+    0.9553,
+    0.9879,
+    0.9756,
+    0.9677,
+    0.9879,
+    0.9324,
+    0.9879
+   ]
+  },
+  "WC10": {
+   "ndvi": [
+    0.281,
+    null,
+    0.376,
+    0.512,
+    0.575,
+    0.624,
+    0.696,
+    0.764,
+    0.761,
+    0.709,
+    0.685,
+    0.671
+   ],
+   "peer_expected": [
+    0.309,
+    null,
+    0.421,
+    0.507,
+    0.555,
+    0.628,
+    0.692,
+    0.717,
+    0.685,
+    0.718,
+    0.695,
+    0.647
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.177
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.358,
+    null,
+    null,
+    0.395,
+    0.327,
+    null,
+    null,
+    0.394,
+    0.415,
+    0.352
+   ],
+   "confidence": [
+    0.3392,
+    0.1192,
+    0.4148,
+    0.1192,
+    0.1192,
+    0.1255,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1415,
+    0.1313,
+    0.1192
+   ]
+  },
+  "WC11": {
+   "ndvi": [
+    0.272,
+    0.397,
+    0.396,
+    0.485,
+    null,
+    null,
+    0.73,
+    0.769,
+    null,
+    0.718,
+    null,
+    0.646
+   ],
+   "peer_expected": [
+    0.309,
+    0.37,
+    0.421,
+    0.512,
+    null,
+    null,
+    0.692,
+    0.715,
+    null,
+    0.713,
+    null,
+    0.66
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    2.472,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.363,
+    null,
+    null,
+    0.407,
+    0.369,
+    null,
+    null,
+    0.379,
+    0.434,
+    0.322
+   ],
+   "confidence": [
+    0.4407,
+    0.1192,
+    0.2534,
+    0.3674,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1192,
+    0.1548
+   ]
+  },
+  "WC12": {
+   "ndvi": [
+    0.318,
+    0.35,
+    0.411,
+    0.48,
+    0.505,
+    0.494,
+    0.529,
+    0.62,
+    0.58,
+    0.547,
+    0.552,
+    0.528
+   ],
+   "peer_expected": [
+    0.292,
+    0.37,
+    0.421,
+    0.512,
+    0.575,
+    0.628,
+    0.696,
+    0.766,
+    0.754,
+    0.718,
+    0.695,
+    0.66
+   ],
+   "rainfall": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.738,
+    7.778,
+    0.0,
+    0.0,
+    0.0,
+    4.284,
+    0.0
+   ],
+   "soil_after_turn": [
+    null,
+    null,
+    0.346,
+    null,
+    null,
+    0.172,
+    0.193,
+    null,
+    null,
+    0.172,
+    0.176,
+    0.159
+   ],
+   "confidence": [
+    0.1192,
+    0.3199,
+    0.1576,
+    0.4321,
+    0.697,
+    0.9042,
+    0.9781,
+    0.9643,
+    0.9677,
+    0.9879,
+    0.9406,
+    0.9879
+   ]
+  }
+ },
+ "results": {
+  "run_id": "mock-s101-f2fb6588",
+  "seed": 101,
+  "mode": "mock",
+  "caught": 3,
+  "of": 3,
+  "caught_wc": [
+   "WC09",
+   "WC12",
+   "WC04"
+  ],
+  "avg_weeks_to_detect": 1.33,
+  "false_alarms": 0,
+  "false_alarm_details": [],
+  "traps_ignored": [
+   "rain",
+   "crop"
+  ],
+  "traps_rechecked": [
+   "crop"
+  ],
+  "tubewell_case": {
+   "wc_id": "WC08",
+   "detected": false,
+   "note": "Known hard case: groundwater hides the canal shortfall."
+  }
+ },
+ "rain_check_off": {
+  "weeks": [
+   {
+    "week": 1,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.324,
+      "cause": "normal",
+      "reasoning": "NDVI 0.324 vs median of all others 0.292: z = -0.83.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.83,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC02 week 1: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "recheck",
+      "confidence": 0.5118,
+      "ndvi": 0.266,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.266 vs median of all others 0.309: z = 1.706. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Confidence 0.51 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.706,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.341,
+      "cause": "normal",
+      "reasoning": "NDVI 0.341 vs median of all others 0.292: z = -1.271.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.271,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.2891,
+      "ndvi": 0.144,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.144 vs median of all others 0.309: z = 6.547. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = 0.595 (gram reference curve). Confidence 0.29 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 6.547,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC06 week 1: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.309,
+      "cause": "normal",
+      "reasoning": "NDVI 0.309 vs median of all others 0.292: z = -0.441.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.441,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1812,
+      "ndvi": 0.292,
+      "cause": "normal",
+      "reasoning": "NDVI 0.292 vs median of all others 0.309: z = 0.41.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.41,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.319,
+      "cause": "normal",
+      "reasoning": "NDVI 0.319 vs median of all others 0.292: z = -0.7.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.7,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.3392,
+      "ndvi": 0.281,
+      "cause": "normal",
+      "reasoning": "NDVI 0.281 vs median of all others 0.309: z = 1.111.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.111,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.4407,
+      "ndvi": 0.272,
+      "cause": "normal",
+      "reasoning": "NDVI 0.272 vs median of all others 0.309: z = 1.468.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.468,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.318,
+      "cause": "normal",
+      "reasoning": "NDVI 0.318 vs median of all others 0.292: z = -0.674.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.674,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     }
+    ]
+   },
+   {
+    "week": 2,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.394,
+      "cause": "normal",
+      "reasoning": "NDVI 0.394 vs median of all others 0.37: z = -1.245.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.245,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.397,
+      "cause": "normal",
+      "reasoning": "NDVI 0.397 vs median of all others 0.37: z = -1.401.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.401,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1978,
+      "ndvi": 0.37,
+      "cause": "normal",
+      "reasoning": "NDVI 0.37 vs median of all others 0.37: z = 0.0. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.20 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 0.0,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.37,
+      "cause": "normal",
+      "reasoning": "NDVI 0.37 vs median of all others 0.37: z = 0.0.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.0,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC05 week 2: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1523,
+      "ndvi": 0.363,
+      "cause": "normal",
+      "reasoning": "NDVI 0.363 vs median of all others 0.37: z = 0.236.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.236,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.404,
+      "cause": "normal",
+      "reasoning": "NDVI 0.404 vs median of all others 0.37: z = -1.764.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.764,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1863,
+      "ndvi": 0.357,
+      "cause": "normal",
+      "reasoning": "NDVI 0.357 vs median of all others 0.37: z = 0.438.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.438,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "fine",
+      "confidence": 0.1279,
+      "ndvi": 0.368,
+      "cause": "normal",
+      "reasoning": "NDVI 0.368 vs median of all others 0.37: z = 0.067.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.067,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC10 week 2: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.397,
+      "cause": "normal",
+      "reasoning": "NDVI 0.397 vs median of all others 0.37: z = -1.401.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.401,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "fine",
+      "confidence": 0.3199,
+      "ndvi": 0.35,
+      "cause": "normal",
+      "reasoning": "NDVI 0.35 vs median of all others 0.37: z = 1.038.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.038,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     }
+    ]
+   },
+   {
+    "week": 3,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.421,
+      "cause": "normal",
+      "reasoning": "NDVI 0.421 vs median of all others 0.412: z = -0.196.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.196,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.457,
+      "cause": "normal",
+      "reasoning": "NDVI 0.457 vs median of all others 0.412: z = -1.897.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.897,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.451,
+      "cause": "normal",
+      "reasoning": "NDVI 0.451 vs median of all others 0.412: z = -1.644.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.644,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "fine",
+      "confidence": 0.1534,
+      "ndvi": 0.412,
+      "cause": "normal",
+      "reasoning": "NDVI 0.412 vs median of all others 0.421: z = 0.243.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.243,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1301,
+      "ndvi": 0.309,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.309 vs median of all others 0.421: z = 3.434. Week 3 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = -1.165 (gram reference curve). Confidence 0.13 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.434,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.422,
+      "cause": "normal",
+      "reasoning": "NDVI 0.422 vs median of all others 0.412: z = -0.218.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.218,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.472,
+      "cause": "normal",
+      "reasoning": "NDVI 0.472 vs median of all others 0.412: z = -2.529.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -2.529,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1852,
+      "ndvi": 0.405,
+      "cause": "normal",
+      "reasoning": "NDVI 0.405 vs median of all others 0.421: z = 0.432.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.432,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.443,
+      "cause": "normal",
+      "reasoning": "NDVI 0.443 vs median of all others 0.412: z = -1.307.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.307,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.4148,
+      "ndvi": 0.376,
+      "cause": "normal",
+      "reasoning": "NDVI 0.376 vs median of all others 0.421: z = 1.38.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.38,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.2534,
+      "ndvi": 0.396,
+      "cause": "normal",
+      "reasoning": "NDVI 0.396 vs median of all others 0.421: z = 0.766.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.766,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "fine",
+      "confidence": 0.1576,
+      "ndvi": 0.411,
+      "cause": "normal",
+      "reasoning": "NDVI 0.411 vs median of all others 0.421: z = 0.27.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.27,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     }
+    ]
+   },
+   {
+    "week": 4,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC01 week 4: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.527,
+      "cause": "normal",
+      "reasoning": "NDVI 0.527 vs median of all others 0.507: z = -0.613.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.613,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.537,
+      "cause": "normal",
+      "reasoning": "NDVI 0.537 vs median of all others 0.507: z = -1.012.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.012,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.524,
+      "cause": "normal",
+      "reasoning": "NDVI 0.524 vs median of all others 0.507: z = -0.521.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.521,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "recheck",
+      "confidence": 0.6457,
+      "ndvi": 0.327,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.327 vs median of all others 0.512: z = 8.319. Week 3 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. Confidence 0.65 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 8.319,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1373,
+      "ndvi": 0.507,
+      "cause": "normal",
+      "reasoning": "NDVI 0.507 vs median of all others 0.512: z = 0.135.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.135,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.525,
+      "cause": "normal",
+      "reasoning": "NDVI 0.525 vs median of all others 0.507: z = -0.552.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.552,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC08 week 4: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "recheck",
+      "confidence": 0.5856,
+      "ndvi": 0.45,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.45 vs median of all others 0.512: z = 2.788. Week 3 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. Confidence 0.59 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.788,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.512,
+      "cause": "normal",
+      "reasoning": "NDVI 0.512 vs median of all others 0.507: z = -0.153.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.153,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.3674,
+      "ndvi": 0.485,
+      "cause": "normal",
+      "reasoning": "NDVI 0.485 vs median of all others 0.512: z = 1.214.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.214,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "fine",
+      "confidence": 0.4321,
+      "ndvi": 0.48,
+      "cause": "normal",
+      "reasoning": "NDVI 0.48 vs median of all others 0.512: z = 1.439.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.439,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     }
+    ]
+   },
+   {
+    "week": 5,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC01 week 5: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.588,
+      "cause": "normal",
+      "reasoning": "NDVI 0.588 vs median of all others 0.555: z = -0.586.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.586,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.593,
+      "cause": "normal",
+      "reasoning": "NDVI 0.593 vs median of all others 0.555: z = -0.777.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.777,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "fine",
+      "confidence": 0.4454,
+      "ndvi": 0.531,
+      "cause": "normal",
+      "reasoning": "NDVI 0.531 vs median of all others 0.575: z = 1.484.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.484,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "recheck",
+      "confidence": 0.4256,
+      "ndvi": 0.416,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.416 vs median of all others 0.575: z = 5.362. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = 0.304 (gram reference curve). Flagged 1 week(s) in a row; last action: recheck. Confidence 0.43 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 5.362,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.614,
+      "cause": "normal",
+      "reasoning": "NDVI 0.614 vs median of all others 0.555: z = -1.206.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.206,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.581,
+      "cause": "normal",
+      "reasoning": "NDVI 0.581 vs median of all others 0.555: z = -0.461.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.461,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1701,
+      "ndvi": 0.555,
+      "cause": "normal",
+      "reasoning": "NDVI 0.555 vs median of all others 0.575: z = 0.346.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.346,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.7878,
+      "ndvi": 0.508,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.508 vs median of all others 0.575: z = 2.26. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.79 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.26,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.575,
+      "cause": "normal",
+      "reasoning": "NDVI 0.575 vs median of all others 0.555: z = -0.355.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.355,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC11 week 5: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "recheck",
+      "confidence": 0.697,
+      "ndvi": 0.505,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.505 vs median of all others 0.575: z = 2.361. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Confidence 0.70 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.361,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     }
+    ]
+   },
+   {
+    "week": 6,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.64,
+      "cause": "normal",
+      "reasoning": "NDVI 0.64 vs median of all others 0.624: z = -0.183.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.183,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.633,
+      "cause": "normal",
+      "reasoning": "NDVI 0.633 vs median of all others 0.624: z = -0.103.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.103,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.683,
+      "cause": "normal",
+      "reasoning": "NDVI 0.683 vs median of all others 0.624: z = -0.884.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.884,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "recheck",
+      "confidence": 0.8382,
+      "ndvi": 0.494,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Confidence 0.84 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.204,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1266,
+      "ndvi": 0.508,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.508 vs median of all others 0.628: z = 1.974. Week 6 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = -0.494 (gram reference curve). Flagged 2 week(s) in a row; last action: recheck. Confidence 0.13 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.974,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.669,
+      "cause": "normal",
+      "reasoning": "NDVI 0.669 vs median of all others 0.624: z = -0.514.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.514,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC07 week 6: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.628,
+      "cause": "normal",
+      "reasoning": "NDVI 0.628 vs median of all others 0.624: z = -0.046.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.046,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9553,
+      "ndvi": 0.483,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.483 vs median of all others 0.628: z = 2.385. Week 6 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.385,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1255,
+      "ndvi": 0.624,
+      "cause": "normal",
+      "reasoning": "NDVI 0.624 vs median of all others 0.628: z = 0.049.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.049,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC11 week 6: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9042,
+      "ndvi": 0.494,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.494 vs median of all others 0.628: z = 2.204. Week 6 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.90 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.204,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   },
+   {
+    "week": 7,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.75,
+      "cause": "normal",
+      "reasoning": "NDVI 0.75 vs median of all others 0.692: z = -1.283.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.283,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.731,
+      "cause": "normal",
+      "reasoning": "NDVI 0.731 vs median of all others 0.692: z = -0.862.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.862,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1422,
+      "ndvi": 0.688,
+      "cause": "normal",
+      "reasoning": "NDVI 0.688 vs median of all others 0.696: z = 0.169.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.169,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "recheck",
+      "confidence": 0.4013,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC04 week 7: cloudy, no NDVI reading. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 1 week(s) in a row; last action: recheck. Confidence 0.40 → recommend recheck.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": null,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1301,
+      "ndvi": 0.54,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.54 vs median of all others 0.696: z = 3.461. Week 7 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = 0.144 (gram reference curve). Confidence 0.13 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.461,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.697,
+      "cause": "normal",
+      "reasoning": "NDVI 0.697 vs median of all others 0.692: z = -0.088.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.088,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.705,
+      "cause": "normal",
+      "reasoning": "NDVI 0.705 vs median of all others 0.692: z = -0.228.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.228,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.2067,
+      "ndvi": 0.669,
+      "cause": "normal",
+      "reasoning": "NDVI 0.669 vs median of all others 0.696: z = 0.546.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.546,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.515,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.515 vs median of all others 0.696: z = 4.014. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 4.014,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.696,
+      "cause": "normal",
+      "reasoning": "NDVI 0.696 vs median of all others 0.692: z = -0.062.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.062,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.73,
+      "cause": "normal",
+      "reasoning": "NDVI 0.73 vs median of all others 0.692: z = -0.827.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.827,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9781,
+      "ndvi": 0.529,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.529 vs median of all others 0.696: z = 3.704. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 2 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.704,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   },
+   {
+    "week": 8,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.3806,
+      "ndvi": 0.619,
+      "cause": "normal",
+      "reasoning": "NDVI 0.619 vs median of all others 0.766: z = 2.094. Week 7 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. Confidence 0.38 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.094,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.85,
+      "cause": "normal",
+      "reasoning": "NDVI 0.85 vs median of all others 0.715: z = -1.511.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.511,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.772,
+      "cause": "normal",
+      "reasoning": "NDVI 0.772 vs median of all others 0.715: z = -0.491.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.491,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "escalated",
+      "confidence": 0.9665,
+      "ndvi": 0.581,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.581 vs median of all others 0.766: z = 2.634. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 2 week(s) in a row; last action: recheck. Confidence 0.97 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.634,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.4327,
+      "ndvi": 0.665,
+      "cause": "normal",
+      "reasoning": "NDVI 0.665 vs median of all others 0.766: z = 1.441.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 1.441,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.769,
+      "cause": "normal",
+      "reasoning": "NDVI 0.769 vs median of all others 0.715: z = -0.465.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.465,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.778,
+      "cause": "normal",
+      "reasoning": "NDVI 0.778 vs median of all others 0.715: z = -0.564.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.564,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC08 week 8: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9756,
+      "ndvi": 0.597,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.597 vs median of all others 0.766: z = 2.407. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.98 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.407,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.764,
+      "cause": "normal",
+      "reasoning": "NDVI 0.764 vs median of all others 0.717: z = -0.401.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.401,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.769,
+      "cause": "normal",
+      "reasoning": "NDVI 0.769 vs median of all others 0.715: z = -0.465.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.465,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9643,
+      "ndvi": 0.62,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.62 vs median of all others 0.766: z = 2.08. Week 7 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.96 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.08,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   },
+   {
+    "week": 9,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC01 week 9: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.793,
+      "cause": "normal",
+      "reasoning": "NDVI 0.793 vs median of all others 0.685: z = -0.837.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.837,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.779,
+      "cause": "normal",
+      "reasoning": "NDVI 0.779 vs median of all others 0.685: z = -0.685.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.685,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "escalated",
+      "confidence": 0.9677,
+      "ndvi": 0.575,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.575 vs median of all others 0.754: z = 3.844. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Flagged 3 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.844,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.2506,
+      "ndvi": 0.622,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.622 vs median of all others 0.754: z = 2.837. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = -0.375 (gram reference curve). Confidence 0.25 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 2.837,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.748,
+      "cause": "normal",
+      "reasoning": "NDVI 0.748 vs median of all others 0.692: z = -0.403.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.403,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.765,
+      "cause": "normal",
+      "reasoning": "NDVI 0.765 vs median of all others 0.685: z = -0.542.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.542,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC08 week 9: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9677,
+      "ndvi": 0.556,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.556 vs median of all others 0.754: z = 4.25. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 4.25,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.761,
+      "cause": "normal",
+      "reasoning": "NDVI 0.761 vs median of all others 0.685: z = -0.515.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.515,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC11 week 9: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9677,
+      "ndvi": 0.58,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.58 vs median of all others 0.754: z = 3.736. No soil moisture pass this week or last week. Tool check_rain is switched off in this run. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.97 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.736,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "no_pass"
+      }
+     }
+    ]
+   },
+   {
+    "week": 10,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.736,
+      "cause": "normal",
+      "reasoning": "NDVI 0.736 vs median of all others 0.713: z = -0.419.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.419,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.717,
+      "cause": "normal",
+      "reasoning": "NDVI 0.717 vs median of all others 0.714: z = -0.061.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.061,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.769,
+      "cause": "normal",
+      "reasoning": "NDVI 0.769 vs median of all others 0.713: z = -1.843.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.843,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.551,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.551 vs median of all others 0.718: z = 7.019. Week 10 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 4 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 7.019,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1301,
+      "ndvi": 0.6,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.6 vs median of all others 0.718: z = 4.953. Week 10 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = -1.37 (gram reference curve). Confidence 0.13 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 4.953,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.731,
+      "cause": "normal",
+      "reasoning": "NDVI 0.731 vs median of all others 0.713: z = -0.307.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.307,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC07 week 10: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.727,
+      "cause": "normal",
+      "reasoning": "NDVI 0.727 vs median of all others 0.713: z = -0.239.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.239,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.546,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.546 vs median of all others 0.718: z = 7.23. Week 10 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 7.23,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1415,
+      "ndvi": 0.709,
+      "cause": "normal",
+      "reasoning": "NDVI 0.709 vs median of all others 0.718: z = 0.164.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.164,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.718,
+      "cause": "normal",
+      "reasoning": "NDVI 0.718 vs median of all others 0.713: z = -0.085.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.085,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.547,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.547 vs median of all others 0.718: z = 7.188. Week 10 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 7.188,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   },
+   {
+    "week": 11,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.702,
+      "cause": "normal",
+      "reasoning": "NDVI 0.702 vs median of all others 0.686: z = -0.128.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.128,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.778,
+      "cause": "normal",
+      "reasoning": "NDVI 0.778 vs median of all others 0.686: z = -0.914.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.914,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.75,
+      "cause": "normal",
+      "reasoning": "NDVI 0.75 vs median of all others 0.686: z = -0.526.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.526,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "escalated",
+      "confidence": 0.9428,
+      "ndvi": 0.549,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.549 vs median of all others 0.695: z = 1.669. Week 11 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 5 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.669,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.0336,
+      "ndvi": 0.539,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.539 vs median of all others 0.695: z = 1.783. Week 11 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = 0.069 (gram reference curve). Confidence 0.03 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.783,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1256,
+      "ndvi": 0.688,
+      "cause": "normal",
+      "reasoning": "NDVI 0.688 vs median of all others 0.694: z = 0.05.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.05,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.758,
+      "cause": "normal",
+      "reasoning": "NDVI 0.758 vs median of all others 0.686: z = -0.622.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.622,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.75,
+      "cause": "normal",
+      "reasoning": "NDVI 0.75 vs median of all others 0.686: z = -0.526.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.526,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9324,
+      "ndvi": 0.562,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.562 vs median of all others 0.695: z = 1.52. Week 11 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.93 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.52,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1313,
+      "ndvi": 0.685,
+      "cause": "normal",
+      "reasoning": "NDVI 0.685 vs median of all others 0.695: z = 0.092.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.092,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC11 week 11: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9406,
+      "ndvi": 0.552,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.552 vs median of all others 0.695: z = 1.635. Week 11 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.94 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 1.635,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   },
+   {
+    "week": 12,
+    "tiles": [
+     {
+      "wc_id": "WC01",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.683,
+      "cause": "normal",
+      "reasoning": "NDVI 0.683 vs median of all others 0.647: z = -0.494.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.494,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC02",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.712,
+      "cause": "normal",
+      "reasoning": "NDVI 0.712 vs median of all others 0.647: z = -1.28.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -1.28,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC03",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": null,
+      "cause": "normal",
+      "reasoning": "WC03 week 12: cloudy, no NDVI reading.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": null,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC04",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.562,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.562 vs median of all others 0.66: z = 3.074. Week 12 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 6 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.074,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC05",
+      "status": "fine",
+      "confidence": 0.1301,
+      "ndvi": 0.56,
+      "cause": "crop_difference",
+      "reasoning": "NDVI 0.56 vs median of all others 0.66: z = 3.137. Week 12 pass: Soil was wet after the water turn. Tool check_rain is switched off in this run. gram is naturally less green; adjusted z = -1.569 (gram reference curve). Confidence 0.13 → recommend ignore.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.137,
+       "rain_explains": false,
+       "crop_explains": true,
+       "soil_status": "canal_delivered"
+      }
+     },
+     {
+      "wc_id": "WC06",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.678,
+      "cause": "normal",
+      "reasoning": "NDVI 0.678 vs median of all others 0.647: z = -0.411.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.411,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC07",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.68,
+      "cause": "normal",
+      "reasoning": "NDVI 0.68 vs median of all others 0.647: z = -0.438.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.438,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC08",
+      "status": "fine",
+      "confidence": 0.1415,
+      "ndvi": 0.649,
+      "cause": "normal",
+      "reasoning": "NDVI 0.649 vs median of all others 0.659: z = 0.164.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.164,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC09",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.535,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.535 vs median of all others 0.66: z = 3.921. Week 12 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 8 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 3.921,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     },
+     {
+      "wc_id": "WC10",
+      "status": "fine",
+      "confidence": 0.1192,
+      "ndvi": 0.671,
+      "cause": "normal",
+      "reasoning": "NDVI 0.671 vs median of all others 0.647: z = -0.317.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": -0.317,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC11",
+      "status": "fine",
+      "confidence": 0.1548,
+      "ndvi": 0.646,
+      "cause": "normal",
+      "reasoning": "NDVI 0.646 vs median of all others 0.66: z = 0.252.",
+      "decided_by": "triage",
+      "evidence": {
+       "z": 0.252,
+       "rain_explains": null,
+       "crop_explains": null,
+       "soil_status": null
+      }
+     },
+     {
+      "wc_id": "WC12",
+      "status": "escalated",
+      "confidence": 0.9879,
+      "ndvi": 0.528,
+      "cause": "water_shortfall",
+      "reasoning": "NDVI 0.528 vs median of all others 0.66: z = 4.141. Week 12 pass: Soil stayed dry after the water turn. Tool check_rain is switched off in this run. Flagged 7 week(s) in a row; last action: escalate. Confidence 0.99 → recommend escalate.",
+      "decided_by": "llm",
+      "evidence": {
+       "z": 4.141,
+       "rain_explains": false,
+       "crop_explains": false,
+       "soil_status": "canal_missing"
+      }
+     }
+    ]
+   }
+  ],
+  "results": {
+   "run_id": "mock-s101-98811d81",
+   "seed": 101,
+   "mode": "mock",
+   "caught": 3,
+   "of": 3,
+   "caught_wc": [
+    "WC09",
+    "WC12",
+    "WC04"
+   ],
+   "avg_weeks_to_detect": 1.33,
+   "false_alarms": 0,
+   "false_alarm_details": [],
+   "traps_ignored": [
+    "rain",
+    "crop"
+   ],
+   "traps_rechecked": [
+    "crop"
+   ],
+   "tubewell_case": {
+    "wc_id": "WC08",
+    "detected": false,
+    "note": "Known hard case: groundwater hides the canal shortfall."
+   }
+  }
+ },
+ "evaluation": {
+  "test_seeds": [
+   101,
+   102,
+   103
+  ],
+  "configs": {
+   "mizan": {
+    "label": "Mizan agent (mock LLM)",
+    "mode": "mock",
+    "ablations": [],
+    "caught": 3,
+    "of": 3,
+    "false_alarms": 0,
+    "avg_weeks_to_detect": 1.22,
+    "tubewell_detected": 0,
+    "rain_trap_ignored": 3,
+    "crop_trap_ignored": 3,
+    "rain_trap_rechecked": 0,
+    "seeds": 3
+   },
+   "baseline": {
+    "label": "Rule baseline",
+    "mode": "baseline",
+    "ablations": [],
+    "caught": 3,
+    "of": 3,
+    "false_alarms": 0,
+    "avg_weeks_to_detect": 1.22,
+    "tubewell_detected": 0,
+    "rain_trap_ignored": 3,
+    "crop_trap_ignored": 3,
+    "rain_trap_rechecked": 0,
+    "seeds": 3
+   },
+   "rain_off": {
+    "label": "Rain-check OFF",
+    "mode": "mock",
+    "ablations": [
+     "check_rain"
+    ],
+    "caught": 3,
+    "of": 3,
+    "false_alarms": 0,
+    "avg_weeks_to_detect": 1.22,
+    "tubewell_detected": 0,
+    "rain_trap_ignored": 3,
+    "crop_trap_ignored": 3,
+    "rain_trap_rechecked": 1,
+    "seeds": 3
+   }
+  },
+  "honest_findings": [
+   "Mizan agent (mock LLM) caught 3/3 shortfalls on average over 3 test seeds, with 0 false alarms per season.",
+   "With rain-check off, false alarms did NOT go up (0 → 0). The rain dip lasts one week, and escalation needs two flagged weeks or very high confidence, so the rain trap reached 're-check' at most (1/3 seeds vs 0/3 with rain-check on).",
+   "In mock mode the 'LLM' follows the rule recommendation, so Mizan and the rule baseline score the same. Differences would only come from a real LLM run.",
+   "The tubewell trap was detected in 0 of 3 seeds: groundwater keeps crops green, so satellite data can miss these shortfalls.",
+   "Average detection delay was 1.22 weeks after the shortfall began (NDVI reacts with about a 1-week delay)."
+  ]
+ },
+ "answer_key": {
+  "shortfalls": [
+   {
+    "wc_id": "WC09",
+    "start_week": 5
+   },
+   {
+    "wc_id": "WC12",
+    "start_week": 5
+   },
+   {
+    "wc_id": "WC04",
+    "start_week": 5
+   }
+  ],
+  "traps": [
+   {
+    "type": "rain",
+    "wc_id": "WC01",
+    "week": 7
+   },
+   {
+    "type": "crop",
+    "wc_id": "WC05",
+    "week": null
+   },
+   {
+    "type": "tubewell",
+    "wc_id": "WC08",
+    "week": 5
+   }
+  ]
+ }
+}

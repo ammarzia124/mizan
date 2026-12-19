@@ -1,0 +1,33 @@
+{
+  "shortfalls": [
+    {
+      "wc_id": "WC10",
+      "start_week": 6
+    },
+    {
+      "wc_id": "WC09",
+      "start_week": 4
+    },
+    {
+      "wc_id": "WC06",
+      "start_week": 4
+    }
+  ],
+  "traps": [
+    {
+      "type": "rain",
+      "wc_id": "WC08",
+      "week": 7
+    },
+    {
+      "type": "crop",
+      "wc_id": "WC03",
+      "week": null
+    },
+    {
+      "type": "tubewell",
+      "wc_id": "WC02",
+      "week": 6
+    }
+  ]
+}

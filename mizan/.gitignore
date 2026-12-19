@@ -1,0 +1,7 @@
+backend/.env
+.env
+__pycache__/
+.venv/
+database/mizan.db
+.pytest_cache/
+database/llm_cache/

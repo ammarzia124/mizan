@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mizan · Canal Water Fairness Auditor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"
+          integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+          crossorigin="anonymous" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#0F2A33" stroke="#2DD4BF" stroke-width="1.5"/>
+        <path d="M5 28 C 12 24, 18 32, 25 28 S 33 25, 35 27" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20 7 C 20 7, 14 14.5, 14 18 a6 6 0 0 0 12 0 C 26 14.5, 20 7, 20 7 Z" fill="#38BDF8"/>
+      </svg>
+      <div>
+        <h1>Mizan <span class="urdu-inline" lang="ur">میزان</span></h1>
+        <p class="subtitle">Canal Water Fairness Auditor</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span id="source-badge" class="pill pill-muted">LOADING</span>
+      <span class="pill pill-sim">SIMULATION</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="load-error" class="error" hidden></p>
+
+    <section class="kpis" aria-label="Key numbers">
+      <div class="card kpi"><span class="kpi-label">Fairness score</span><span id="kpi-fair" class="kpi-value">–</span><span class="kpi-sub">tail vs head crop health, 0–100</span></div>
+      <div class="card kpi"><span class="kpi-label">Escalated</span><span id="kpi-esc" class="kpi-value danger">–</span><span class="kpi-sub">watercourses this week</span></div>
+      <div class="card kpi"><span class="kpi-label">Re-check</span><span id="kpi-rec" class="kpi-value warn">–</span><span class="kpi-sub">watercourses this week</span></div>
+      <div class="card kpi"><span class="kpi-label">Week</span><span id="kpi-week" class="kpi-value">–</span><span id="kpi-mode" class="kpi-sub"></span></div>
+    </section>
+
+    <section class="card controls" aria-label="Week controls">
+      <button id="play" class="btn" type="button" aria-label="Play">▶ Play</button>
+      <input id="week" type="range" min="1" max="12" value="1" step="1" aria-label="Week">
+      <span id="week-label" class="mono">Week 1 / 12</span>
+      <span id="view-note" class="view-note" hidden>Showing: rain-check OFF run</span>
+    </section>
+
+    <section class="card canal-card" aria-label="Canal view">
+      <div class="canal-head">
+        <h2>Canal view</h2>
+        <div class="legend">
+          <span class="lg lg-fine">✓ Fine</span><span class="lg lg-recheck">⟳ Re-check</span><span class="lg lg-escalated">⚠ Escalated</span>
+        </div>
+      </div>
+      <div class="canal">
+        <div class="canal-line" aria-hidden="true"></div>
+        <div class="zones">
+          <div class="zone"><h3>HEAD</h3><div id="zone-head" class="tiles"></div></div>
+          <div class="zone"><h3>MIDDLE</h3><div id="zone-middle" class="tiles"></div></div>
+          <div class="zone"><h3>TAIL</h3><div id="zone-tail" class="tiles"></div></div>
+        </div>
+      </div>
+      <p class="hint">Click a watercourse for its chart, the agent's reasoning and the evidence.</p>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="log" type="button">Reasoning log</button>
+        <button class="tab" role="tab" data-tab="reports" type="button">Reports</button>
+        <button class="tab" role="tab" data-tab="results" type="button">Results</button>
+      </div>
+      <div id="tab-log" class="tab-panel"></div>
+      <div id="tab-reports" class="tab-panel" hidden></div>
+      <div id="tab-results" class="tab-panel" hidden>
+        <table class="results-table">
+          <thead><tr><th>Config</th><th>Caught</th><th>False alarms</th><th>Avg weeks to detect</th><th>Tubewell case</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+        <p id="results-note" class="muted small"></p>
+        <h3>Honest findings</h3>
+        <ul id="findings" class="findings"></ul>
+        <label class="toggle"><input id="toggle-off" type="checkbox"> Show rain-check OFF run</label>
+        <p id="off-note" class="muted small"></p>
+        <h3>Answer key (seed <span id="key-seed"></span>, shown only here)</h3>
+        <div id="answer-key" class="badges"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">WC</h2>
+      <button id="drawer-close" class="btn btn-ghost" type="button" aria-label="Close">✕</button>
+    </div>
+    <p id="drawer-meta" class="muted"></p>
+    <div class="chart-box"><canvas id="drawer-chart" aria-label="NDVI chart"></canvas></div>
+    <h3>Agent reasoning</h3>
+    <p id="drawer-reasoning" class="reasoning"></p>
+    <h3>Evidence this week</h3>
+    <ul id="drawer-evidence" class="evidence"></ul>
+    <p class="muted small">Satellite-based estimate, not proof. Simulated data.</p>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <footer class="footer">Mizan · course project MVP · simulated data only</footer>
+</body>
+</html>
